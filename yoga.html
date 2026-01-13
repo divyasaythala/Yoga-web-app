@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Yoga · Sacred Movement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Georgia', serif;
+  background: radial-gradient(circle at center, #02030a 0%, #000 70%);
+  color: rgba(255, 255, 255, 0.85);
+  overflow-x: hidden;
+}
+
+/* ===== ENTRY ===== */
+.yoga-entry {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.yoga-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(180, 200, 255, 0.18),
+    rgba(0, 0, 0, 0.9) 65%
+  );
+  animation: slowPulse 9s infinite alternate;
+}
+
+.entry-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeFloat 4s ease forwards;
+}
+
+.whisper-text {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  opacity: 0.6;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  font-size: 4rem;
+  letter-spacing: 4px;
+  color: #d9ecff;
+  text-shadow:
+    0 0 30px rgba(180, 220, 255, 0.4),
+    0 0 60px rgba(180, 220, 255, 0.2);
+}
+
+.page-subtitle {
+  margin-top: 18px;
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+/* ===== FLOW INTRO ===== */
+.flow-intro {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.flow-intro p {
+  max-width: 720px;
+  font-size: 1.4rem;
+  line-height: 2.6rem;
+  opacity: 0.85;
+}
+
+/* ===== YOGA STEPS ===== */
+.yoga-steps {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 80px 20px;
+}
+
+.pose {
+  max-width: 720px;
+  margin: auto;
+  padding: 32px 40px;
+  border-radius: 26px;
+  background: radial-gradient(circle,
+    rgba(180, 220, 255, 0.12),
+    rgba(180, 220, 255, 0.03));
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 30px rgba(180, 220, 255, 0.15);
+}
+
+.pose span {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  opacity: 0.6;
+}
+
+.pose h3 {
+  margin-top: 10px;
+  font-size: 1.7rem;
+  color: #d9ecff;
+}
+
+.pose p {
+  margin-top: 14px;
+  font-size: 1.2rem;
+  line-height: 2.3rem;
+  opacity: 0.85;
+}
+
+/* ===== STILLNESS ===== */
+.stillness {
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.stillness p {
+  font-size: 1.3rem;
+  opacity: 0.6;
+  letter-spacing: 2px;
+}
+
+/* ===== EXIT ===== */
+.yoga-exit {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.return-button {
+  text-decoration: none;
+  color: #d9ecff;
+  border: 1px solid rgba(180, 220, 255, 0.4);
+  padding: 14px 36px;
+  border-radius: 40px;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+}
+
+.return-button:hover {
+  background: rgba(180, 220, 255, 0.1);
+  box-shadow: 0 0 30px rgba(180, 220, 255, 0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeFloat {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowPulse {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.6rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<section class="yoga-entry">
+  <div class="entry-content">
+    <p class="whisper-text">Let the body become prayer</p>
+    <h1 class="page-title">Yoga</h1>
+    <p class="page-subtitle">Sacred movement through awareness</p>
+  </div>
+</section>
+
+<!-- FLOW INTRO -->
+<section class="flow-intro">
+  <p>
+    Yoga is not about perfect posture.  
+    It is about aligning breath, body, and awareness  
+    until movement becomes meditation.
+  </p>
+</section>
+
+<!-- YOGA STEPS -->
+<section class="yoga-steps">
+
+  <div class="pose">
+    <span>POSE 01</span>
+    <h3>Tadasana · Mountain</h3>
+    <p>
+      Stand grounded.  
+      Feel the earth beneath your feet.  
+      Let the spine rise effortlessly toward the sky.
+    </p>
+  </div>
+
+  <div class="pose">
+    <span>POSE 02</span>
+    <h3>Adho Mukha · Downward Flow</h3>
+    <p>
+      Fold inward.  
+      Release tension from the neck and shoulders.  
+      Allow breath to guide the posture.
+    </p>
+  </div>
+
+  <div class="pose">
+    <span>POSE 03</span>
+    <h3>Bhujangasana · Serpent Rise</h3>
+    <p>
+      Open the heart gently.  
+      Lift through the chest, not force.  
+      Feel energy awaken along the spine.
+    </p>
+  </div>
+
+  <div class="pose">
+    <span>POSE 04</span>
+    <h3>Shavasana · Complete Stillness</h3>
+    <p>
+      Release all effort.  
+      Let the body dissolve into the ground.  
+      Remain aware, yet deeply at rest.
+    </p>
+  </div>
+
+</section>
+
+<!-- STILLNESS -->
+<section class="stillness">
+  <p>
+    When movement ends,  
+    awareness remains.
+  </p>
+</section>
+
+<!-- EXIT -->
+<section class="yoga-exit">
+  <a href="index.html" class="return-button">Return</a>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Meditation · Inner Cosmos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Georgia', serif;
+  background: radial-gradient(circle at center, #02030a 0%, #000 70%);
+  color: rgba(255, 255, 255, 0.85);
+  overflow-x: hidden;
+}
+
+/* ===== ENTRY (GLOW ADDED) ===== */
+.meditation-entry {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.meditation-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center,
+      rgba(255, 215, 150, 0.18),
+      rgba(0, 0, 0, 0.9) 65%);
+  animation: slowPulse 8s infinite alternate;
+}
+
+.entry-content {
+  position: relative;
+  z-index: 2;
+  animation: fadeFloat 4s ease forwards;
+}
+
+.whisper-text {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  opacity: 0.6;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  font-size: 4rem;
+  letter-spacing: 4px;
+  color: #f6e7b0;
+  text-shadow:
+    0 0 30px rgba(255, 215, 120, 0.4),
+    0 0 60px rgba(255, 215, 120, 0.2);
+}
+
+.page-subtitle {
+  margin-top: 18px;
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+/* ===== IMAGE SECTION ===== */
+.cosmic-vision {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 80px 20px;
+}
+
+.cosmic-vision img {
+  max-width: 300px; /* REDUCED SIZE */
+  width: 80%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 60px rgba(120, 200, 255, 0.25),
+    0 0 120px rgba(255, 215, 150, 0.15);
+}
+
+.vision-text p {
+  font-size: 1.3rem;
+  text-align: center;
+  opacity: 0.85;
+  line-height: 2.3rem;
+}
+
+/* ===== MEDITATION STEPS ===== */
+.meditation-steps {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  padding: 80px 20px;
+}
+
+.step {
+  max-width: 700px;
+  margin: auto;
+  padding: 28px 36px;
+  border-radius: 24px;
+  background: radial-gradient(circle,
+    rgba(255, 215, 150, 0.12),
+    rgba(255, 215, 150, 0.02));
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 30px rgba(255, 215, 150, 0.15);
+}
+
+.step span {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  opacity: 0.6;
+}
+
+.step h3 {
+  margin-top: 10px;
+  font-size: 1.6rem;
+  color: #f6e7b0;
+}
+
+.step p {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  line-height: 2.2rem;
+  opacity: 0.85;
+}
+
+/* ===== SECOND IMAGE ===== */
+.golden-aura {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 80px 20px;
+}
+
+.golden-aura img {
+  max-width: 300px; /* REDUCED SIZE */
+  width: 80%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 70px rgba(255, 200, 120, 0.35),
+    0 0 140px rgba(255, 180, 80, 0.2);
+}
+
+.aura-text p {
+  font-size: 1.3rem;
+  text-align: center;
+  line-height: 2.5rem;
+  color: #f7deb0;
+}
+
+/* ===== SILENCE ===== */
+.silent-space {
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  opacity: 0.6;
+  letter-spacing: 2px;
+}
+
+/* ===== EXIT ===== */
+.meditation-exit {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.return-button {
+  text-decoration: none;
+  color: #f6e7b0;
+  border: 1px solid rgba(255, 215, 150, 0.4);
+  padding: 14px 36px;
+  border-radius: 40px;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+}
+
+.return-button:hover {
+  background: rgba(255, 215, 150, 0.1);
+  box-shadow: 0 0 30px rgba(255, 215, 150, 0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeFloat {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowPulse {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.6rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<section class="meditation-entry">
+  <div class="entry-content">
+    <p class="whisper-text">Allow the world to dissolve</p>
+    <h1 class="page-title">Meditation</h1>
+    <p class="page-subtitle">Enter the inner cosmos</p>
+  </div>
+</section>
+
+<!-- IMAGE 1 -->
+<section class="cosmic-vision">
+  <img src="pictures/med1.jpg" alt="Cosmic meditation spiral" />
+  <div class="vision-text">
+    <p>You are not the body.</p>
+    <p>You are the awareness observing it.</p>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="meditation-steps">
+
+  <div class="step">
+    <span>STEP 01</span>
+    <h3>Close Your Eyes</h3>
+    <p>
+      Let the outer world fade.  
+      Feel the stillness behind your eyelids.
+    </p>
+  </div>
+
+  <div class="step">
+    <span>STEP 02</span>
+    <h3>Bring Attention to Breath</h3>
+    <p>
+      Inhale gently through the nose.  
+      Exhale slowly through the mouth.
+    </p>
+  </div>
+
+  <div class="step">
+    <span>STEP 03</span>
+    <h3>Observe Without Effort</h3>
+    <p>
+      Thoughts may arise.  
+      Let them pass like stars drifting across space.
+    </p>
+  </div>
+
+  <div class="step">
+    <span>STEP 04</span>
+    <h3>Rest in Awareness</h3>
+    <p>
+      Do nothing.  
+      Simply remain — aware of being aware.
+    </p>
+  </div>
+
+</section>
+
+<!-- IMAGE 2 -->
+<section class="golden-aura">
+  <img src="pictures/med2.jpg" alt="Golden inner light meditation" />
+  <div class="aura-text">
+    <p>The light you seek</p>
+    <p>has always been within you.</p>
+  </div>
+</section>
+
+<!-- SILENCE -->
+<section class="silent-space">
+  Stay here. Let silence complete the practice.
+</section>
+
+<!-- EXIT -->
+<section class="meditation-exit">
+  <a href="index.html" class="return-button">Return</a>
+</section>
+
+</body>
+</html>

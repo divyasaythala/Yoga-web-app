@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>About · Patanjali Yoga</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Georgia', serif;
+  background: radial-gradient(circle at center, #02030a 0%, #000 75%);
+  color: rgba(255, 255, 255, 0.88);
+  overflow-x: hidden;
+}
+
+/* ===== ENTRY ===== */
+.about-entry {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.about-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 215, 150, 0.16),
+    rgba(0, 0, 0, 0.92) 65%
+  );
+  animation: slowPulse 9s infinite alternate;
+}
+
+.entry-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  animation: fadeFloat 4s ease forwards;
+}
+
+.whisper-text {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  opacity: 0.6;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  font-size: 3.8rem;
+  letter-spacing: 4px;
+  color: #f6e7b0;
+  text-shadow:
+    0 0 30px rgba(255, 215, 120, 0.4),
+    0 0 60px rgba(255, 215, 120, 0.2);
+}
+
+.page-subtitle {
+  margin-top: 18px;
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+/* ===== CONTENT SECTIONS ===== */
+.about-section {
+  padding: 90px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-card {
+  max-width: 820px;
+  padding: 42px 48px;
+  border-radius: 28px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 215, 150, 0.12),
+    rgba(255, 215, 150, 0.02)
+  );
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 40px rgba(255, 215, 150, 0.18);
+}
+
+.about-card h2 {
+  font-size: 2rem;
+  margin-bottom: 18px;
+  color: #f6e7b0;
+  letter-spacing: 2px;
+}
+
+.about-card p {
+  font-size: 1.25rem;
+  line-height: 2.4rem;
+  opacity: 0.9;
+  margin-bottom: 18px;
+}
+
+/* ===== HIGHLIGHT SECTION ===== */
+.highlight {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.highlight p {
+  max-width: 760px;
+  margin: auto;
+  font-size: 1.35rem;
+  line-height: 2.6rem;
+  opacity: 0.85;
+  letter-spacing: 1px;
+}
+
+/* ===== SERVICE VALUES ===== */
+.values {
+  padding: 90px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.values-list {
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.value {
+  padding: 28px 30px;
+  border-radius: 24px;
+  background: radial-gradient(
+    circle,
+    rgba(180, 220, 255, 0.12),
+    rgba(180, 220, 255, 0.03)
+  );
+  box-shadow: 0 0 30px rgba(180, 220, 255, 0.15);
+}
+
+.value h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: #d9ecff;
+}
+
+.value p {
+  font-size: 1.1rem;
+  line-height: 2.1rem;
+  opacity: 0.85;
+}
+
+/* ===== CLOSING ===== */
+.about-closing {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.about-closing p {
+  font-size: 1.3rem;
+  opacity: 0.7;
+  letter-spacing: 2px;
+}
+
+/* ===== EXIT ===== */
+.about-exit {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.return-button {
+  text-decoration: none;
+  color: #f6e7b0;
+  border: 1px solid rgba(255, 215, 150, 0.4);
+  padding: 14px 36px;
+  border-radius: 40px;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+}
+
+.return-button:hover {
+  background: rgba(255, 215, 150, 0.1);
+  box-shadow: 0 0 30px rgba(255, 215, 150, 0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeFloat {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowPulse {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 2.4rem;
+  }
+
+  .about-card {
+    padding: 32px 28px;
+  }
+}
+/* ===== JOIN INVITATION ===== */
+.about-join {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.join-text {
+  font-size: 1.25rem;
+  opacity: 0.75;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.join-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #f6e7b0;
+  border: 1px solid rgba(255, 215, 150, 0.45);
+  padding: 16px 44px;
+  border-radius: 50px;
+  letter-spacing: 3px;
+  transition: all 0.4s ease;
+}
+
+.join-link:hover {
+  background: rgba(255, 215, 150, 0.12);
+  box-shadow: 0 0 35px rgba(255, 215, 150, 0.45);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<section class="about-entry">
+  <div class="entry-content">
+    <p class="whisper-text">A path of service and awareness</p>
+    <h1 class="page-title">About the Organization</h1>
+    <p class="page-subtitle">Rooted in discipline · Guided by compassion</p>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="about-section">
+  <div class="about-card">
+    <h2>Our Beginning</h2>
+    <p>
+      Patanjali Yoga was founded in the year 1987 by Sri Nageswar Rao
+      with a simple yet powerful intention to make yoga and spiritual
+      awareness accessible to all, without barriers.
+    </p>
+    <p>
+      What began as a humble effort has grown into a disciplined
+      organization devoted to the physical, mental, and spiritual
+      well-being of society.
+    </p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="about-section">
+  <div class="about-card">
+    <h2>Our Mission</h2>
+    <p>
+      The organization offers yoga and meditation as a service,
+      teaching women, men, and children the importance of disciplined
+      practice, inner awareness, and balanced living.
+    </p>
+    <p>
+      Along with physical yoga, students are guided through spiritual
+      lessons that cultivate clarity, patience, and self-observation.
+    </p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="highlight">
+  <p>
+    In a recent Yogandhra event, where the Prime Minister of India
+    participated in the yoga session held in Visakhapatnam,
+    Patanjali Yoga played a significant role in training
+    government employees across the Srikakulam region.
+  </p>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="values-list">
+
+    <div class="value">
+      <h3>Free Service</h3>
+      <p>
+        The organization offers yoga education freely,
+        believing that health and awareness should never be limited by cost.
+      </p>
+    </div>
+
+    <div class="value">
+      <h3>Qualified Guides</h3>
+      <p>
+        All instructors working under the organization are trained
+        and hold recognized degrees in yoga and wellness disciplines.
+      </p>
+    </div>
+
+    <div class="value">
+      <h3>Daily Practice</h3>
+      <p>
+        Both online and offline classes are conducted every day,
+        ensuring continuity and discipline for all students.
+      </p>
+    </div>
+
+    <div class="value">
+      <h3>Global Reach</h3>
+      <p>
+        While rooted in Srikakulam, the organization conducts
+        online classes for practitioners across different countries.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="about-closing">
+  <p>
+    The practice continues — not for recognition,
+    but for inner balance, service, and awareness.
+  </p>
+</section>
+<!-- JOIN INVITATION -->
+<section class="about-join">
+  <p class="join-text">
+    If you feel called to walk this path with us,
+  </p>
+  <a
+    href="https://chat.whatsapp.com/J7X12MFOyLyFJnxIfBRSg4"
+    target="_blank"
+    class="join-link"
+  >
+    Join the Practice
+  </a>
+</section>
+
+<!-- EXIT -->
+<section class="about-exit">
+  <a href="index.html" class="return-button">Return</a>
+</section>
+
+</body>
+</html>

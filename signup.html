@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Enter the Practice · Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+  /* ===== RESET ===== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* ===== GLOBAL ===== */
+  body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    background: radial-gradient(
+      circle at center,
+      rgba(17, 12, 35, 0.18),
+      rgba(5,5,20,0.95)
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f6f1ff;
+  }
+
+  /* ===== CONTAINER ===== */
+  .auth-container {
+    background: rgba(24, 13, 45, 0.08);
+    backdrop-filter: blur(22px);
+    padding: 50px 42px;
+    border-radius: 28px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.6),
+      0 0 60px rgba(180,160,255,0.25);
+    animation: fadeUp 2.5s ease;
+  }
+
+  /* ===== TEXT ===== */
+  .auth-container h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 35px rgba(180,160,255,0.6);
+  }
+
+  .auth-container p {
+    opacity: 0.8;
+    margin-bottom: 36px;
+    font-size: 1rem;
+  }
+
+  /* ===== FORM ===== */
+  .auth-container form {
+    width: 100%;
+  }
+
+  .auth-container input {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.95rem;
+    transition: all 0.4s ease;
+  }
+
+  .auth-container input::placeholder {
+    color: rgba(255,255,255,0.6);
+  }
+
+  .auth-container input:focus {
+    box-shadow: 0 0 30px rgba(246,216,140,0.6);
+    background: rgba(255,255,255,0.22);
+  }
+
+  /* ===== BUTTON ===== */
+  .auth-container button {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+    border-radius: 30px;
+    border: 1px solid rgba(246,216,140,0.5);
+    background: transparent;
+    color: #f6f1ff;
+    letter-spacing: 2px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.5s ease;
+  }
+
+  .auth-container button:hover {
+    background: rgba(246,216,140,0.15);
+    box-shadow: 0 0 45px rgba(246,216,140,0.6);
+  }
+
+  /* ===== LINK ===== */
+  .auth-link {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .auth-link a {
+    color: #f6d88c;
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  .auth-link a:hover {
+    text-shadow: 0 0 12px rgba(246,216,140,0.8);
+  }
+
+  /* ===== ANIMATION ===== */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 480px) {
+    .auth-container {
+      padding: 40px 28px;
+    }
+
+    .auth-container h1 {
+      font-size: 2.2rem;
+    }
+  }
+  </style>
+</head>
+
+<body>
+
+<section class="auth-container">
+  <h1>Begin Your Journey</h1>
+  <p>Create an account to enter the practice</p>
+
+  <form id="signupForm">
+    <input type="text" placeholder="Your Name" id="name" required />
+    <input type="email" placeholder="Email" id="email" required />
+    <input type="password" placeholder="Password" id="password" required />
+
+    <button type="submit">Enter</button>
+  </form>
+
+  <p class="auth-link">
+    Already part of the circle?
+    <a href="login.html">Login</a>
+  </p>
+</section>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    const res = await fetch("http://localhost:5000/api/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      alert("Welcome 🌿 Please login.");
+      window.location.href = "login.html";
+    } else {
+      alert(data.message || "Signup failed");
+    }
+
+  } catch (error) {
+    alert("Server error");
+    console.error(error);
+  }
+});
+</script>
+
+</body>
+</html>

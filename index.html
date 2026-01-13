@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patanjali Yoga</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+
+<body class="cosmic dark">
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">Patanjali Yoga</div>
+
+  <div class="nav-right">
+    <a href="about.html">About</a>
+    <a href="meditation.html">Meditation</a>
+    <a href="yoga.html">Yoga</a>
+
+    <!-- TRANSLATE -->
+    <span id="translateBtn">🌐</span>
+
+    <!-- THEME TOGGLE -->
+    <span id="themeToggle">☀︎ / ☾</span>
+
+    <a href="login.html" class="nav-btn">Login</a>
+    <a href="signup.html" class="nav-btn outline">Sign Up</a>
+  </div>
+</nav>
+
+<!-- GOOGLE TRANSLATE -->
+<div id="google_translate_element"></div>
+
+<!-- HERO -->
+<header>
+  <div class="hero-content">
+    <h1><b>Welcome</b></h1>
+    <p>A sacred space for yoga, meditation, and awareness</p>
+
+    <div class="hero-buttons">
+      <a href="meditation.html">Begin Meditation</a>
+      <a href="yoga.html" class="outline">Explore Yoga</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="section">
+  <h2>About the Organization</h2>
+  <p>
+    A service-based yoga and meditation organization founded in 2012,
+    rooted in discipline, compassion, and spiritual awareness.
+  </p>
+  <a href="about.html" class="learn-btn">Learn More</a>
+</section>
+
+<!-- MEDITATION -->
+<section class="section alt">
+  <h2>Meditation Practice</h2>
+  <p>
+    Guided techniques to calm the mind and return to inner stillness.
+  </p>
+  <a href="meditation.html" class="learn-btn">Learn More</a>
+</section>
+
+<!-- YOGA -->
+<section class="section">
+  <h2>Yoga Practice</h2>
+  <p>
+    Sacred movement aligning body, breath, and awareness.
+  </p>
+  <a href="yoga.html" class="learn-btn">Learn More</a>
+</section>
+
+<!-- CREDITS -->
+<footer>
+  <p>
+    Designed & Developed with mindfulness by  
+    <strong>Divyasri Saythala</strong> & <strong>Vennela Jhukanti</strong>
+  </p>
+  <p class="credit-sub">
+    Frontend · Backend · Spiritual Experience Design
+  </p>
+</footer>
+
+<!-- TRANSLATE SCRIPT -->
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    { pageLanguage: 'en', includedLanguages: 'hi,te' },
+    'google_translate_element'
+  );
+}
+
+const script = document.createElement("script");
+script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+document.body.appendChild(script);
+
+/* THEME TOGGLE */
+const toggle = document.getElementById("themeToggle");
+toggle.onclick = () => {
+  document.body.classList.toggle("dark");
+  document.body.classList.toggle("light");
+};
+</script>
+
+</body>
+</html>
